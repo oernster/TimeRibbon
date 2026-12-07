@@ -30,6 +30,20 @@ var retiredWord = "st" + "rip"
 // one of which has the retired word in its own name.
 var thirdPartyFiles = []string{"frontend/package-lock.json"}
 
+// renameNotice is the one line allowed to name the old product: the 2.0.0 note on the site's What's
+// new page, which tells a user to uninstall it first, since nothing carries over and both would run
+// (Oliver, 2026-12-07). It is matched by its own words in that one file, never by its line number,
+// which moves whenever the page is edited.
+var renameNotice = struct{ file, words string }{
+	file:  "docs/whats-new.html",
+	words: "is now TimeRibbon, renamed over a trademark concern",
+}
+
+// exempt reports whether line of name is the rename notice.
+func exempt(name, line string) bool {
+	return name == renameNotice.file && strings.Contains(line, renameNotice.words)
+}
+
 // trackedTextFiles answers every file git tracks or would track (a new file not yet added, unless
 // it is ignored) that holds text, as paths from the repository's root. A file holding a NUL byte is
 // binary and is left out; one git still lists that is no longer there, as a rename not yet added
@@ -88,10 +102,25 @@ func TestNoTrackedFileHoldsTheRetiredWord(t *testing.T) {
 			t.Fatalf("reading %s: %v", name, err)
 		}
 		for number, line := range strings.Split(string(raw), "\n") {
-			if holdsRetiredWord(line) {
+			if holdsRetiredWord(line) && !exempt(name, line) {
 				t.Errorf("%s:%d holds the retired word", name, number+1)
 			}
 		}
+	}
+}
+
+// The exemption covers the rename notice on the What's new page alone: the same words in another
+// file are still caught; so is another line of that page holding the old name.
+func TestOnlyTheRenameNoticeIsExempt(t *testing.T) {
+	notice := "<li>Time" + "St" + "rip " + renameNotice.words + ". Uninstall it first</li>"
+	if !exempt(renameNotice.file, notice) {
+		t.Error("the rename notice on the What's new page is not exempt")
+	}
+	if exempt("README.md", notice) {
+		t.Error("the notice's words exempt a line in another file")
+	}
+	if exempt(renameNotice.file, "<li>Time"+"St"+"rip shows its clocks</li>") {
+		t.Error("another line of the What's new page is exempt")
 	}
 }
 

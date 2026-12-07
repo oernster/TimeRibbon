@@ -49,6 +49,7 @@ where they apply.
 | 39 | 2026-10-06 | On macOS TimeRibbon has no Dock icon, reversing Amendment 36: it becomes an accessory once Wails has finished launching it, a switch the revert behind Amendment 36 never ran on a real Mac (FR-101). It quits when macOS asks, at log out, restart or shut down, where it had interrupted a restart (FR-507). On Linux the window Wails shows before the ribbon is placed is kept invisible, where the Flatpak showed it black over most of the screen at login (FR-101). From ribbonkit v0.15.1; Oliver's findings of the same day. |
 | 40 | 2026-10-07 | On Linux TimeRibbon ends when logind announces a shutdown or restart, holding a delay lock until then, so GNOME Shell no longer hangs at restart; the Flatpak may talk to logind on the system bus; without that the ribbon carries on as before (FR-507, section 5). Measured by Oliver: 6 of 8 restarts with the ribbons running hung GNOME Shell before, 3 of 3 were clean after. On macOS the bundle declares `LSUIElement` and Wails' switch to a regular application during launch is refused, so the Dock no longer records TimeRibbon as a recent app at every launch (FR-101); proven on notarised builds across log out, log in and restart. From ribbonkit v0.15.2 and v0.15.3. |
 | 41 | 2026-10-07 | The ribbon runs west to east as the sun map draws the places, replacing east from Greenwich (Amendment 6), so the cells and the map's dots read the same way (FR-102, FR-306). Oliver's ruling. |
+| 42 | 2026-12-07 | The ribbon opens where it was left after a sign-in or restart: a refit the page asks for before the launch has placed the ribbon waits for that placement, where it had saved Wails' centred window as the ribbon's place (FR-405). From ribbonkit v1.0.0; Oliver's finding of the same day. No requirement changes in meaning. |
 
 Source: the initial product specification of 2026-09-27, written under the product's former name,
 plus Oliver's rulings of 2026-09-27: Go with Wails; both orientations in the first release; a setup
@@ -390,13 +391,14 @@ Verified by: `TestDefaultPlacementIsRightEdgeCentred` (domain);
 device name, its work area, its DPI and the offset from the work area's top-left corner.
 Verified by: `TestPlacementIsStoredRelativeToItsMonitor` (arranger).
 
-**FR-405 Placement restored or recovered** (Must). At launch the ribbon is restored to its monitor,
+**FR-405 Placement restored or recovered** (Must; Amendment 42). At launch the ribbon is restored to its monitor,
 the offset scaled by any change of DPI; with that monitor gone, the default placement on the primary;
 any part outside the work area is moved the least distance inside.
 Acceptance: a ribbon stored at (1700, 500) on `\\.\DISPLAY2` with only `\\.\DISPLAY1` present opens at
 the default placement on `\\.\DISPLAY1`.
 Verified by: `TestMissingMonitorFallsBackToPrimary`, `TestOffscreenPlacementIsClampedIntoWorkArea`,
-`TestDpiChangeScalesTheOffset` (domain).
+`TestDpiChangeScalesTheOffset` (domain); `TestAPageReportBeforeTheLaunchPlacementKeepsTheSavedPlace`,
+`TestARefitHeldBackForTheLaunchIsMadeOnceTheRibbonIsPlaced` (ribbonkit's window).
 
 **FR-406 Display changes** (Must). On a display change while shown, the recovery of FR-405 applies to
 the current position.

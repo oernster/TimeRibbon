@@ -488,7 +488,8 @@ gate first with no switch to skip it.
 ### Every name and the version have one home
 
 - **Rather than:** copies where needed.
-- **Gains:** a rename is made once; tests forbid the former name anywhere.
+- **Gains:** a rename is made once; tests forbid the former name anywhere but the site's one notice
+  telling its users of the rename.
 - **Costs:** static files such as the site are stamped from the source.
 
 ### Desktop events never block the desktop

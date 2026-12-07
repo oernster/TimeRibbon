@@ -54,7 +54,8 @@ the kit's own invariants are listed in its ARCHITECTURE.md.
 | Text, muted text and problem text meet 4.5:1 on the cell and the surface, every scheme, both themes, over the kit's palette and `dials.css` together (NFR-U-1) | `TestTextMeetsTheContrastFloorOnEverySchemeAndTheme` | [`contrast_test.go`](tests/structural/contrast_test.go) |
 | The Licence panel is sized for the LICENSE's widest line | `TestTheLicencePanelIsSizedForTheLicencesWidestLine` | [`licence_test.go`](tests/structural/licence_test.go) |
 | The settings file of the first release is read whole (NFR-C-1) | `TestA1Point0SettingsFileIsReadWhole` | [`contract_test.go`](internal/infrastructure/store/contract_test.go) |
-| No tracked or new file holds the product's former name or the word its window went by before the ribbon, the npm lock file and Python's string method of that name aside | `TestNoTrackedFileHoldsTheRetiredWord` | [`retired_test.go`](tests/structural/retired_test.go) |
+| No tracked or new file holds the product's former name or the word its window went by before the ribbon, the npm lock file, Python's string method of that name and the site's What's new notice of the rename aside | `TestNoTrackedFileHoldsTheRetiredWord` | [`retired_test.go`](tests/structural/retired_test.go) |
+| Only that notice, on that page, is exempt | `TestOnlyTheRenameNoticeIsExempt` | [`retired_test.go`](tests/structural/retired_test.go) |
 | That word is found in any case and inside names while current names pass | `TestTheRetiredWordIsFoundInAnyCaseAndInsideNames` | [`retired_test.go`](tests/structural/retired_test.go) |
 
 The structural tests that read the kit's files (the palette, the Licence panel's width, the setup
